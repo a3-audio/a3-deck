@@ -31,8 +31,8 @@ to link the same code for its two decks, so there is one player and not two that
   Core) and `DeckInstance` (a one-deck instance's name, port and session folder) are StemDeck's.
   The engine keeps only what it needs of them: `DeckSession.h` and `DeckLevels.h`.
 
-`tools/tests/test_deck_library.py` holds these rules: no file of `Source/` and no JUCE GUI header
-is included here, and no engine file is compiled from `Source/`.
+StemDeck's `tools/tests/test_deck_library.py` holds these rules: no file of StemDeck's `Source/` and
+no JUCE GUI header is included here, and no engine file is compiled from `Source/`.
 
 ## The include rule
 
@@ -48,9 +48,12 @@ The library builds on the program's own JUCE (one JUCE in a binary, as for a3-an
 ```cmake
 # after a3-library, a3-mkv-format and a3-analysis (their targets a3-spatial and a3-analysis)
 set(A3_DECK_JUCE_TARGET my-juce)   # the program's JUCE module library
-add_subdirectory(path/to/deck a3-deck)
+add_subdirectory(third_party/a3-deck a3-deck)   # this repository, as a submodule
 target_link_libraries(MyProgram PRIVATE a3-deck)
 ```
+
+StemDeck and A³ Tunes both add this repository as the submodule `third_party/a3-deck`. Rubber Band
+(`librubberband-dev`) is a build dependency of the library, found by pkg-config.
 
 Two `DeckHost` in one process, without a window, are what `tests/TwoDecks.cpp` checks: both play
 their own sets on one thread, neither allocates while it renders, and a jump on one leaves the other
@@ -70,21 +73,15 @@ a change that is meant to change the sound; the next run writes it again and fai
 
 StemDeck's `./test.sh` builds and runs the runner after its own.
 
-## Next: a repository of its own (the maintainer's step)
+## History
 
-For now the library lives in StemDeck's tree. A³ Tunes cannot take it from here without taking all
-of StemDeck. The next step is a repository `a3-deck`, added as a submodule to StemDeck and to Tunes,
-with this folder's history carried over:
+This repository began as `deck/` in StemDeck's tree (2026-12-06, the shared engine of StemDeck and
+A³ Tunes) and was split off with `git subtree split --prefix=deck`. That carries only what happened
+under `deck/`: the files' history from before the move (then in StemDeck's `Source/`) stays in
+StemDeck, where `git log --follow` finds it.
 
-```sh
-git subtree split --prefix=deck -b a3-deck-history
-```
+## Known limit: the tests have no entry point of their own yet
 
-`subtree split` carries only what happened under `deck/`: the files' history from before the move
-(in `Source/`) stays in StemDeck, where `git log --follow` finds it. Carrying that too takes a
-rewrite over both paths (`git filter-repo` with `--path Source/<file> --path deck/`), which is a
-choice for the maintainer.
-
-Creating the repository is the maintainer's action. Before the split, the engine's tests need
-their own CMake entry point (today `tests/CMakeLists.txt` adds `deck/tests` and its googletest
-stamp), and the a3-analysis pin both programs share has to be one.
+`tests/CMakeLists.txt` is added by StemDeck's `tests/CMakeLists.txt` today (it supplies GoogleTest
+and its stamp header), so `a3-deck-tests` builds and runs through StemDeck's `./test.sh`, not from
+this repository alone. A CMake entry point of its own for `tests/` is the next change here.

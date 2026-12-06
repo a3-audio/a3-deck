@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: a3-deck
+Upstream-Contact: Raphael Eismann
+Source: https://github.com/a3-audio/a3-deck
+
+Files: *
+Copyright: 2026 Raphael Eismann
+License: GPL-3.0-or-later
+
+Files: README.md
+Copyright: 2026 Raphael Eismann
+License: CC-BY-SA-4.0
