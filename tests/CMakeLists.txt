@@ -7,6 +7,7 @@ add_executable(a3-deck-tests
     DeckGolden.cpp
     DeckHost.cpp
     DecodeGrowing.cpp
+    MasterChoice.cpp
     PlayerKeyLockEngine.cpp
     PlayerLoop.cpp
     TwoDecks.cpp)

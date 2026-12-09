@@ -29,6 +29,7 @@ add_library(a3-deck STATIC
     FollowLeader.cpp
     KeyLock.cpp
     KeyLockStretcher.cpp
+    MasterChoice.cpp
     StemDeckPlayer.cpp)
 # The headers are included by their bare names (#include "StemDeckPlayer.h"), as
 # when they were the app's own.

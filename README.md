@@ -18,6 +18,7 @@ to link the same code for its two decks, so there is one player and not two that
 | `DeckSession.h` | A deck's part of the session: the data `DeckHost::gather` and `restore*` use. |
 | `DeckLevels` | The stem meters measured on the audio thread (namespace `remote`, as before). |
 | `EventRecorder`, `FollowLeader`, `DecodeGrowing.h`, `DecodeLimits.h` | A recorded press's place, sync's follower, a growing decode's limits. |
+| `MasterChoice` | `chooseMaster`: which of two decks is the tempo master. One rule for StemDeck and A³ Tunes. |
 
 ## What is not in it
 
